@@ -3,7 +3,7 @@ import { words } from './words'
 
 test.use({ viewport: { width: 390, height: 844 } })
 
-const pages = ['/', '/practice', '/train', '/stratagems', '/player']
+const pages = ['/', '/practice', '/train', '/stratagems', '/player', '/units', '/units/iron-walker']
 
 async function checkFitsPhone(page: Page, path: string) {
   await page.goto(path)
