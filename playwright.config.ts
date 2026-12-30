@@ -10,6 +10,10 @@ export default defineConfig({
     baseURL: process.env.UI_URL ?? 'http://localhost:5173',
     trace: 'on-first-retry',
     ...devices['Desktop Chrome'],
-    locale: 'en-US',
   },
+  // The app starts in the language of the browser.
+  projects: [
+    { name: 'english', use: { locale: 'en-US' } },
+    { name: 'spanish', use: { locale: 'es-MX' } },
+  ],
 })
