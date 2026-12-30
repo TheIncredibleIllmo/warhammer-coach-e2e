@@ -67,9 +67,14 @@ test('a lesson goes on where the player stopped, also after a reload', async ({ 
   await expect(page.getByText(text.fourthStep)).toBeVisible()
   await expect(page.getByRole('main').getByRole('status')).toHaveText(dice, { useInnerText: true })
   await page.goto('/')
-  await expect(page.getByText(text.fourthStep).first()).toBeVisible()
+  const savedLesson = page
+    .getByRole('listitem')
+    .getByRole('link')
+    .filter({ has: page.getByText(text.fourthStep) })
+  await expect(savedLesson).toBeVisible()
+  await savedLesson.click()
 
-  await page.goto('/lesson/shoot')
+  await expect(page.getByText(text.fourthStep)).toBeVisible()
   await page.getByRole('button', { name: text.startOver }).click()
   await expect(page.getByText(text.firstStep)).toBeVisible()
 })
