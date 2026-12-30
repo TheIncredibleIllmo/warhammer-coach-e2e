@@ -43,6 +43,46 @@ test('every lesson can be played to the end on the real API', async ({ page }, i
   await expect(page.getByRole('heading', { level: 1, name: text.allDone })).toBeVisible()
 })
 
+test('a lesson goes on where the player stopped, also after a reload', async ({ page }, info) => {
+  const text = words(info)
+  await page.goto('/lesson/shoot')
+  const next = page.getByRole('button', { name: text.nextStep, exact: true })
+  const answers = page.getByRole('main').getByRole('listitem').getByRole('button')
+  for (const _ of [1, 2, 3]) {
+    await expect(page.getByText(text.help, { exact: true })).toBeVisible()
+    await answers.first().click()
+    await next.click()
+  }
+  await expect(page.getByText(text.fourthStep)).toBeVisible()
+  await answers.first().click()
+  const saved = page.waitForResponse(
+    (r) => r.url().includes('/place') && r.request().postDataJSON().rolled.includes(3),
+  )
+  await page.getByRole('button', { name: text.roll }).click()
+  expect((await saved).status()).toBe(204)
+  const dice = await page.getByRole('main').getByRole('status').innerText()
+
+  await page.reload()
+
+  await expect(page.getByText(text.fourthStep)).toBeVisible()
+  await expect(page.getByRole('main').getByRole('status')).toHaveText(dice, { useInnerText: true })
+  await page.goto('/')
+  await expect(page.getByText(text.fourthStep).first()).toBeVisible()
+
+  await page.goto('/lesson/shoot')
+  await page.getByRole('button', { name: text.startOver }).click()
+  await expect(page.getByText(text.firstStep)).toBeVisible()
+})
+
+test('a unit shows what its weapons do', async ({ page }, info) => {
+  const text = words(info)
+  await page.goto('/')
+  await page.getByRole('link', { name: text.units }).click()
+  await page.getByRole('link', { name: /Iron Walker/ }).click()
+  await expect(page.getByRole('heading', { level: 1, name: 'Iron Walker' })).toBeVisible()
+  await expect(page.getByText(text.against).first()).toBeVisible()
+})
+
 test('the stratagems page explains when to use one', async ({ page }, info) => {
   await page.goto('/stratagems')
   await page.getByText('Command Re-roll', { exact: true }).click()
