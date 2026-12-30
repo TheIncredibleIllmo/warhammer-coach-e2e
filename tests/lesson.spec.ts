@@ -45,6 +45,8 @@ test('every lesson can be played to the end on the real API', async ({ page }, i
 
 test('a lesson goes on where the player stopped, also after a reload', async ({ page }, info) => {
   const text = words(info)
+  // A failed run may have left a saved place behind, and the retry has to start at the first step. 404 when there is none.
+  expect([204, 404]).toContain((await page.request.delete('/api/lessons/shoot/place')).status())
   await page.goto('/lesson/shoot')
   const next = page.getByRole('button', { name: text.nextStep, exact: true })
   const answers = page.getByRole('main').getByRole('listitem').getByRole('button')
@@ -67,9 +69,14 @@ test('a lesson goes on where the player stopped, also after a reload', async ({ 
   await expect(page.getByText(text.fourthStep)).toBeVisible()
   await expect(page.getByRole('main').getByRole('status')).toHaveText(dice, { useInnerText: true })
   await page.goto('/')
-  await expect(page.getByText(text.fourthStep).first()).toBeVisible()
+  const savedLesson = page
+    .getByRole('listitem')
+    .getByRole('link')
+    .filter({ has: page.getByText(text.fourthStep) })
+  await expect(savedLesson).toBeVisible()
+  await savedLesson.click()
 
-  await page.goto('/lesson/shoot')
+  await expect(page.getByText(text.fourthStep)).toBeVisible()
   await page.getByRole('button', { name: text.startOver }).click()
   await expect(page.getByText(text.firstStep)).toBeVisible()
 })
