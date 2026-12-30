@@ -1,0 +1,111 @@
+# Starts the real API, UI and database on the agent and plays the app in a browser: for every pull request, for main, and after every merge in the API or the UI.
+# Registered in Azure DevOps as warhammer-coach-e2e-cd, and required by the ruleset of main. It runs code from pull requests,
+# so no secrets or deployment steps belong in this file. Builds of forks are switched off.
+trigger:
+  batch: true
+  branches:
+    include: [main]
+
+pr:
+  autoCancel: true
+  branches:
+    include: [main]
+
+pool:
+  name: Default # the owner's own build agent
+
+resources:
+  repositories:
+    - repository: api
+      type: github
+      name: TheIncredibleIllmo/warhammer-coach-api
+      endpoint: github.com_TheIncredibleIllmo
+      ref: refs/heads/main
+    - repository: ui
+      type: github
+      name: TheIncredibleIllmo/warhammer-coach-ui
+      endpoint: github.com_TheIncredibleIllmo
+      ref: refs/heads/main
+  pipelines:
+    - pipeline: apiMerged
+      source: warhammer-coach-api-cd
+      trigger:
+        branches:
+          include: [main]
+    - pipeline: uiMerged
+      source: warhammer-coach-ui-cd
+      trigger:
+        branches:
+          include: [main]
+
+variables:
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+  NUGET_PACKAGES: $(Pipeline.Workspace)/.nuget
+
+jobs:
+  - job: Verify
+    timeoutInMinutes: 45
+    steps:
+      # The same folders as on the owner's computer, because the AppHost looks for the UI beside the API.
+      - checkout: self
+        path: s/e2e
+      - checkout: api
+        path: s/API
+      - checkout: ui
+        path: s/UI
+
+      # The repo is public: game text and photos must never get in.
+      - script: |
+          if git ls-files | grep -iE '\.(txt|pdf|png|jpe?g|heic)$|army-notes|(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "These files must not be in a public repo." >&2
+            exit 1
+          fi
+        displayName: No private files
+        workingDirectory: $(Pipeline.Workspace)/s/e2e
+
+      - task: UseDotNet@2
+        displayName: Install .NET SDK
+        inputs:
+          version: 10.0.x
+
+      - task: UseNode@1
+        displayName: Install Node.js
+        inputs:
+          version: 24.x
+
+      - script: npm ci
+        displayName: Install the UI
+        workingDirectory: $(Pipeline.Workspace)/s/UI
+
+      - script: |
+          set -euo pipefail
+          npm ci
+          npm run check
+          npx playwright install --with-deps chromium
+        displayName: Install and check the tests
+        workingDirectory: $(Pipeline.Workspace)/s/e2e
+
+      - script: dotnet build src/AppHost && dotnet build src/Api
+        displayName: Build the API
+        workingDirectory: $(Pipeline.Workspace)/s/API
+
+      - script: ./run-on-agent.sh
+        displayName: Start the app and run the tests
+        workingDirectory: $(Pipeline.Workspace)/s/e2e
+        timeoutInMinutes: 20
+        env:
+          CI: "true"
+          LOGS: $(Agent.TempDirectory)
+
+      - task: PublishTestResults@2
+        displayName: Publish test results
+        condition: succeededOrFailed()
+        inputs:
+          testResultsFormat: JUnit
+          testResultsFiles: $(Pipeline.Workspace)/s/e2e/test-results/junit.xml
+          failTaskOnMissingResultsFile: true
+
+      - publish: $(Pipeline.Workspace)/s/e2e/playwright-report
+        artifact: playwright-report-$(System.JobAttempt)
+        displayName: Publish the Playwright report
+        condition: succeededOrFailed()
