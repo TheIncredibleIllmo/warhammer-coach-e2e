@@ -18,6 +18,26 @@ const english = {
   practice: 'Practice',
   rule: /^Core rules, section/,
   moment: 'Your best unit rolls too low for its charge',
+  changeList: 'Change your list',
+  practiceArmy: 'Practice army',
+  pastedList: 'Pasted by you',
+  listPoints: '190 of 1000 points',
+  noDatasheet: 'No datasheet yet',
+  lessonsUsePractice:
+    'We know too few of these units, so lessons still use the practice army until their datasheets are on this computer.',
+  listLabel: 'Army list text',
+  useList: 'Use this list',
+  stopList: 'Stop using this list',
+  confirmStop: 'Really stop?',
+  yesStop: 'Yes, stop',
+  noList: 'We found no units in this text. Copy the whole export of the official app.',
+  howToPlay: 'How to play this list',
+  planTitle: 'How to play your list',
+  planPractice: 'This is the practice army.',
+  jobsTitle: 'What each unit is for',
+  checksTitle: 'Is your list ready?',
+  ready: 'Ready',
+  watchOut: 'Watch out',
 }
 
 const spanish: typeof english = {
@@ -38,6 +58,26 @@ const spanish: typeof english = {
   practice: 'Práctica',
   rule: /^Reglas básicas, sección/,
   moment: 'Tu mejor unidad saca muy poco en su carga',
+  changeList: 'Cambiar tu lista',
+  practiceArmy: 'Ejército de práctica',
+  pastedList: 'Pegada por ti',
+  listPoints: '190 de 1000 puntos',
+  noDatasheet: 'Sin hoja de datos todavía',
+  lessonsUsePractice:
+    'Conocemos muy pocas de estas unidades, así que las lecciones siguen usando el ejército de práctica hasta que sus hojas de datos estén en esta computadora.',
+  listLabel: 'Texto de tu lista',
+  useList: 'Usar esta lista',
+  stopList: 'Dejar de usar esta lista',
+  confirmStop: '¿Seguro que quieres dejarla?',
+  yesStop: 'Sí, dejarla',
+  noList: 'No encontramos unidades en este texto. Copia toda la exportación de la app oficial.',
+  howToPlay: 'Cómo jugar esta lista',
+  planTitle: 'Cómo jugar tu lista',
+  planPractice: 'Este es el ejército de práctica.',
+  jobsTitle: 'Para qué sirve cada unidad',
+  checksTitle: '¿Tu lista está lista?',
+  ready: 'Lista',
+  watchOut: 'Ojo',
 }
 
 /** What the app says in the language of this run. */
