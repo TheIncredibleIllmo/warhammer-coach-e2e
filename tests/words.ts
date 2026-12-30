@@ -37,6 +37,17 @@ const english = {
   checksTitle: 'Is your list ready?',
   ready: 'Ready',
   watchOut: 'Watch out',
+  chooseOtherUnits: 'Choose other units',
+  yourUnit: 'Your unit',
+  weapon: 'Weapon',
+  enemy: 'Enemy',
+  startWithThese: 'Start with these',
+  howManyAttacks: 'How many attacks?',
+  countDice: 'Count your dice',
+  attack: 'attack',
+  attacks: 'attacks',
+  targetNeeded: /\b(need|shows)\b/i,
+  right: 'Right.',
 }
 
 const spanish: typeof english = {
@@ -76,6 +87,17 @@ const spanish: typeof english = {
   checksTitle: '¿Tu lista está lista?',
   ready: 'Lista',
   watchOut: 'Ojo',
+  chooseOtherUnits: 'Elegir otras unidades',
+  yourUnit: 'Tu unidad',
+  weapon: 'Arma',
+  enemy: 'Enemigo',
+  startWithThese: 'Empezar con estas',
+  howManyAttacks: '¿Cuántos ataques?',
+  countDice: 'Cuenta tus dados',
+  attack: 'ataque',
+  attacks: 'ataques',
+  targetNeeded: /\b(necesitas|muestra)\b/i,
+  right: 'Correcto.',
 }
 
 /** What the app says in the language of this run. */
