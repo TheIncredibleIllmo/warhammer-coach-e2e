@@ -13,7 +13,7 @@ Playwright tests that play Road to 1000 on the real API, UI and database. Comman
 ## Pull requests
 
 - `main` only changes through a pull request, and never push without the owner's yes.
-- Auto-merge is on by default. It waits for the pipeline `warhammer-coach-e2e-cd`, for Copilot's review of the newest commit, and for every conversation to be resolved.
+- Auto-merge is on by default. It waits for the pipeline `warhammer-coach-e2e-cd`, for Claude's review (the `review` check), and for every conversation to be resolved.
 - Fix every high and medium finding before you resolve its conversation. Only resolve one without a change when it is wrong, and say why. Answer low ones too: fix, or say why not.
 
 ## Code Review Rules
