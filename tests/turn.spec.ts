@@ -3,6 +3,11 @@ import { words } from './words'
 
 const place = '/api/lessons/play-turn/place'
 
+// Also when the test fails, so the next one starts the turn from the beginning.
+test.afterEach(async ({ page }) => {
+  await page.request.delete(place)
+})
+
 test('the drawing measures what the step asks, before the player answers', async ({ page }, info) => {
   const text = words(info)
   const main = page.getByRole('main')
@@ -28,6 +33,4 @@ test('the drawing measures what the step asks, before the player answers', async
   // The unit stands on the objective now: nothing is left to measure, and the old place is explained.
   await expect(strip).not.toHaveAccessibleName(text.measured('\\d+'))
   await expect(main.getByText(text.stoodHere, { exact: true })).toBeVisible()
-
-  expect((await page.request.delete(place)).status()).toBe(204)
 })
