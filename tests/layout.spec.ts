@@ -13,6 +13,8 @@ const pages = [
   '/units/iron-walker',
   '/list',
   '/plan',
+  '/detachments',
+  '/battlefield',
 ]
 
 async function checkFitsPhone(page: Page, path: string) {
