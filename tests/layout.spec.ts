@@ -11,6 +11,8 @@ const pages = [
   '/player',
   '/units',
   '/units/iron-walker',
+  '/enemies',
+  '/enemies/practice',
   '/list',
   '/plan',
   '/detachments',
