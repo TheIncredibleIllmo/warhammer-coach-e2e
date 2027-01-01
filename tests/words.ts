@@ -23,7 +23,7 @@ const english = {
   listPoints: '190 of 1000 points',
   noDatasheet: 'No datasheet yet',
   lessonsUsePractice:
-    'We know too few of these units, so lessons still use the practice army until their datasheets are on this computer.',
+    'We know too few of these units. Until their datasheets are on this computer, the lessons use the practice army.',
   listLabel: 'Army list text',
   useList: 'Use this list',
   stopList: 'Stop using this list',
@@ -77,7 +77,7 @@ const spanish: typeof english = {
   listPoints: '190 de 1000 puntos',
   noDatasheet: 'Sin hoja de datos todavía',
   lessonsUsePractice:
-    'Conocemos muy pocas de estas unidades, así que las lecciones siguen usando el ejército de práctica hasta que sus hojas de datos estén en esta computadora.',
+    'Conocemos muy pocas de estas unidades. Hasta que sus hojas de datos estén en esta computadora, las lecciones usan el ejército de práctica.',
   listLabel: 'Texto de tu lista',
   useList: 'Usar esta lista',
   stopList: 'Dejar de usar esta lista',
