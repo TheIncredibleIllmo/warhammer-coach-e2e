@@ -5,7 +5,7 @@ const place = '/api/lessons/play-turn/place'
 
 // Also when the test fails, so the next one starts the turn from the beginning.
 test.afterEach(async ({ page }) => {
-  await page.request.delete(place)
+  expect([204, 404]).toContain((await page.request.delete(place)).status())
 })
 
 test('the drawing measures what the step asks, before the player answers', async ({ page }, info) => {
