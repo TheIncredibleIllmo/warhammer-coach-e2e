@@ -1,5 +1,15 @@
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 import { words } from './words'
+
+/** The link may open either attack lesson. A retry, or a later test, must start at step 1. */
+async function forgetPlaces({ page }: { page: Page }) {
+  for (const id of ['shoot', 'fight']) {
+    expect([204, 404]).toContain((await page.request.delete(`/api/lessons/${id}/place`)).status())
+  }
+}
+
+test.beforeEach(forgetPlaces)
+test.afterEach(forgetPlaces)
 
 test('a player finds out who beats an enemy, and tries that attack', async ({ page }, info) => {
   const text = words(info)
