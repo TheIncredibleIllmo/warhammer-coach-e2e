@@ -22,6 +22,10 @@ test('a player finds out who beats an enemy, and tries that attack', async ({ pa
   await expect(page.getByText(text.inventedArmy, { exact: true })).toBeVisible()
 
   const card = page.getByRole('article', { name: 'Harbor Crane', exact: true })
+  // Closed at first: only the name and the best answer.
+  await expect(card.getByText(text.bestAnswer)).toBeVisible()
+  await expect(card.getByText(text.enemyWatchOut, { exact: true })).toBeHidden()
+  await card.getByRole('heading', { name: 'Harbor Crane' }).click()
   await expect(card.getByText(text.enemyWatchOut, { exact: true })).toBeVisible()
   await expect(card.getByText(text.enemyAnswer, { exact: true })).toBeVisible()
   await card.getByRole('link', { name: text.tryAttack }).first().click()
