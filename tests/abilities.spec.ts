@@ -19,6 +19,7 @@ test('Iron Walker explains its own abilities, and a weapon ability in a small wi
   await opener.click()
 
   const small = page.getByRole('dialog', { name: 'TORRENT', exact: true })
+  await expect(small).toBeVisible()
   await expect(small).toContainText('D6')
   await page.keyboard.press('Escape')
   await expect(small).toBeHidden()
@@ -27,4 +28,5 @@ test('Iron Walker explains its own abilities, and a weapon ability in a small wi
   await opener.click()
   await small.getByRole('button', { name: text.close, exact: true }).click()
   await expect(small).toBeHidden()
+  await expect(opener).toBeFocused()
 })
