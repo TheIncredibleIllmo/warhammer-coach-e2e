@@ -52,7 +52,7 @@ const english = {
   practiceOpponent: 'Practice opponent',
   inventedArmy: 'This army is invented. Real ones show up here once their datasheets are in your library.',
   enemyWatchOut: 'Watch out',
-  enemyAnswer: 'Most damage on average',
+  enemyAnswer: 'Most damage',
   bestAnswer: /^Your best answer: .+/,
   tryAttack: /^Practice with one weapon: .+ against Harbor Crane$/,
   enemyHarborCrane: 'Enemy Harbor Crane',
@@ -128,7 +128,7 @@ const spanish: typeof english = {
   inventedArmy:
     'Este ejército es inventado. Los reales aparecen aquí cuando sus hojas de datos están en tu biblioteca.',
   enemyWatchOut: 'Ojo',
-  enemyAnswer: 'Más daño en promedio',
+  enemyAnswer: 'Más daño',
   bestAnswer: /^Tu mejor respuesta: .+/,
   tryAttack: /^Practica con un arma: .+ contra Harbor Crane$/,
   enemyHarborCrane: 'Unidad enemiga: Harbor Crane',
